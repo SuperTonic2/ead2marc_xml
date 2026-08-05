@@ -4,9 +4,11 @@
 
 - [ ] Check collection-level test exports and debug any issues
 - [ ] Run full item-level test export and send to L to review
-- [ ] Write more to-do’s
   
 - [ ] Create option to toggle/customize 246 fields
+- [ ] Manually comb through full script and double-check formatting, docstrings, and comments
+
+- [ ] Write more to-do’s
 
 ## Backlog
 
