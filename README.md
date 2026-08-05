@@ -142,7 +142,7 @@ This tool reads **EAD3** only. EAD 2002 (deprecated by SAA in 2014) needs to be 
 ## Limitations
 
 - **Main entry defaults to first creator.** The first `<origination>` element in the EAD becomes the 100/110. Catalogers must manually swap 100↔700 (or 110↔710) in MARCEdit if a different creator should be the main entry.
-- **LCNAF used as-is.** When an authority record is fetched, missing subfields like `$d` (life dates) are NOT supplemented from EAD source data. Per IUL's "LCNAF as-is" policy.
+- **LCNAF used as-is.** When an authority record is fetched, missing subfields like `$d` (life dates) are NOT supplemented from EAD source data.
 - **Family names skip authority lookups.** `<famname>` elements are always constructed manually from EAD text content — no id.loc.gov lookup is attempted.
 - **VIAF disabled in the browser version.** VIAF doesn't send CORS headers, so the in-browser tool cannot fall back to VIAF when LCNAF returns nothing. The standalone Python script can re-enable VIAF by setting `VIAF_ENABLED = True` at the top.
 - **No 006, 007, 046, 852, or 648.** Not in IUL's minimum-record requirements (and 648 temporal terms don't appear in ASpace EAD exports).
