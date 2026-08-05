@@ -199,7 +199,7 @@ def loc_fetch_authority_xml(url, timeout=10):
     return xml_text.encode("utf-8")
 
 marc_rda_relators = {
-# Creates dictionary of relator codes common to MARC and RDA
+# Dictionary of relator codes common to MARC and RDA
 # (Expanded 2026-06-18 to cover collection-management and music-specific
 # codes that appear in MC122 source data but were previously absent. See
 # id.loc.gov/vocabulary/relators for the canonical LC term list.)
