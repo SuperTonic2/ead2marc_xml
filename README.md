@@ -7,10 +7,10 @@ Originally built by Sarah Helen Carter for the Indiana University Cook Music Lib
 ## Quick start
 
 1. Open **[supertonic2.github.io/ead2marc_xml](https://supertonic2.github.io/ead2marc_xml/)**. Should work in any browser, but tested most extensively with Firefox.
-2. Pick the EAD3 XML file you want to convert (e.g., a finding aid exported from ArchivesSpace)
+2. Pick the EAD3 XML file you want to convert (ex. EAD3 [exported from an ArchivesSpace finding aid](https://docs.atlas-sys.com/archivesspace/importing-and-exporting/export-ead))
 3. Choose how you want to parse it:
-   - **By record ID** — convert one specific record
-   - **By hierarchy level** — convert all records at a given level (collection, file, item, etc.)
+   - **By record ID**: convert one specific record
+   - **By hierarchy level**: convert all records at a given level (collection, file, item, etc.)
 4. (Optional) Customize codes used in 035/040/049
 5. Click **Convert** and download the resulting MARCXML
 
@@ -27,7 +27,7 @@ The first run will take a moment while your browser downloads Pyodide (the in-br
 
 ## Fields produced
 
-The converter generates the following MARC fields when the EAD3 source contains the data to populate them. Subfield lists show what the script emits via its manual-construction path; authority-fetched headings (LCNAF/LCSH/LCGFT lookups) may carry additional subfields beyond those listed when the authority record contains them.
+The converter generates the following MARC fields when the EAD3 source contains the data to populate them. Subfield lists show what the script returns when manually constructing fields; authority-fetched headings (LCNAF/LCSH/LCGFT lookups) may carry additional subfields beyond those listed when the authority record contains them.
 
 ### Leader and control fields
 
@@ -74,7 +74,7 @@ The converter generates the following MARC fields when the EAD3 source contains 
 
 | Tag | Subfields | OCLC Bibformats name |
 | --- | --- | --- |
-| 300 | $a, $c, $f | Physical Description (IUL ordering — see Limitations) |
+| 300 | $a, $c, $f | Physical Description (nonstandard subfield ordering, see Limitations) |
 | 336 | $a, $b, $2 | Content Type |
 | 337 | $a, $b, $2 | Media Type |
 | 338 | $a, $b, $2 | Carrier Type |
@@ -134,22 +134,21 @@ AI tools were used in the creation of this tool for development support purposes
 
 ## Have EAD 2002 files?
 
-This tool reads **EAD3** only. EAD 2002 (deprecated by SAA in 2014) needs to be transformed to EAD3 first. Two ways to do that:
+This tool reads **EAD3** only. EAD 2002 (deprecated by SAA in 2014) needs to be transformed to EAD3 first. There are ways to do that:
 
 - **From ArchivesSpace** — ASpace v2.2.0 and onward include an EAD3 export option. If you have finding aids in ASpace, just export them as EAD3 directly by checking Export &#8594; Download EAD &#8594; &#9745; EAD3 schema. For additional information, see the [ASpace Documentation on Exporting EAD](https://docs.atlas-sys.com/archivesspace/importing-and-exporting/export-ead).
-- **From raw EAD 2002 XML files** — use the official Society of American Archivists [EAD2002toEAD3 stylesheet](https://github.com/SAA-SDT/EAD2002toEAD3) to transform your file.
+- **From raw EAD 2002 XML files** — use the Society of American Archivists' [EAD2002toEAD3](https://github.com/SAA-SDT/EAD2002toEAD3) to transform your file.
 
-## Limitations
+## Limitations/Notes
 
 - **Main entry defaults to first creator.** The first `<origination>` element in the EAD becomes the 100/110. Catalogers must manually swap 100↔700 (or 110↔710) in MARCEdit if a different creator should be the main entry.
 - **LCNAF used as-is.** When an authority record is fetched, missing subfields like `$d` (life dates) are NOT supplemented from EAD source data.
 - **Family names skip authority lookups.** `<famname>` elements are always constructed manually from EAD text content — no id.loc.gov lookup is attempted.
 - **VIAF disabled in the browser version.** VIAF doesn't send CORS headers, so the in-browser tool cannot fall back to VIAF when LCNAF returns nothing. The standalone Python script can re-enable VIAF by setting `VIAF_ENABLED = True` at the top.
-- **No 006, 007, 046, 852, or 648.** Not in IUL's minimum-record requirements (and 648 temporal terms don't appear in ASpace EAD exports).
 - **6XX subdivisions only for authorized headings.** Non-authorized corpnames/titles/subjects/genre-form terms aren't broken into separate subfields because the EAD export doesn't separate them.
 - **Plain `<unitdate>` text ignored by 008.** Only `<unitdatestructured>` elements (with `<datesingle>`/`<daterange>` children) feed 008. Plain text dates like "circa 1970" still appear in 264 $c but produce `uuuu` in 008.
 - **008 reflects creation dates only.** Dates with `datechar="creation"` feed 008 positions 7-14; copyright/broadcast/publication dates are filtered out. Falls back to all non-creation dates if no creation date exists.
-- **300 subfield order non-standard.** Order is `a, c, a, f` (instead of MARC-canonical `a, b, c, e, f`) per IUL convention; some strict MARC validators may flag this.
+- **300 subfield order non-standard.** Order is `a, c, a, f` (instead of MARC-canonical `a, b, c, e, f`) per Indiana University Cook Music Library convention.
 - **035 collection-level only.** The 035 system control number is emitted for collection-level records, not for items.
 - **HTML markup in notes stripped.** `<strong>`, `<em>`, and similar inline markup inside EAD notes are removed during text extraction; plain text content survives.
 - **`audience="internal"` is not filtered.** ASpace's "internal use only" attribute on access points, notes, and unitids does not suppress those elements from the MARCXML output.
